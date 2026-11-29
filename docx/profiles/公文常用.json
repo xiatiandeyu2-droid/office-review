@@ -1,0 +1,260 @@
+{
+  "name": "公文常用（党政机关公文格式 GB/T 9704 简化版）",
+  "desc": "正文仿宋_GB2312三号、行距28磅固定、首行缩进2字、两端对齐；标题方正小标宋二号居中；一级标题黑体三号；落款右对齐。",
+  "page": {
+    "width_twips": 11906,
+    "height_twips": 16838,
+    "margins_twips": {
+      "top": 2098,
+      "right": 1474,
+      "bottom": 1980,
+      "left": 1587
+    }
+  },
+  "roles": {
+    "title": {
+      "font": "方正小标宋简体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 22,
+      "bold": false,
+      "align": "center",
+      "line": {
+        "rule": "exact",
+        "pt": 33
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 18,
+      "first_line_chars": 0
+    },
+    "h1": {
+      "font": "黑体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 2
+    },
+    "h2": {
+      "font": "楷体_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": true,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 2
+    },
+    "body": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 2
+    },
+    "label": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 0
+    },
+    "list": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 2
+    },
+    "signature": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "right",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 28,
+      "space_after_pt": 0,
+      "first_line_chars": 0
+    },
+    "date": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "right",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 0
+    },
+    "hongtou": {
+      "font": "方正小标宋简体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 36,
+      "bold": false,
+      "align": "center",
+      "color": "FF0000",
+      "line": {
+        "rule": "exact",
+        "pt": 40
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 18,
+      "first_line_chars": 0
+    },
+    "fahao": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "center",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 12,
+      "first_line_chars": 0
+    },
+    "zhusong": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "left",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 0
+    },
+    "attachment": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "first_line_chars": 2
+    },
+    "chaosong": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 14,
+      "bold": false,
+      "align": "left",
+      "line": {
+        "rule": "exact",
+        "pt": 24
+      },
+      "first_line_chars": 0
+    }
+  },
+  "rules": [
+    {
+      "match": "^.{0,30}印发$",
+      "role": "chaosong"
+    },
+    {
+      "match": "印发日期",
+      "role": "chaosong"
+    },
+    {
+      "match": "^时\\s*间[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^地\\s*点[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^主\\s*持\\s*人[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^记\\s*录\\s*人[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^参会人员[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^参加人[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^议\\s*题[：:]",
+      "role": "body"
+    },
+    {
+      "match": "^会议内容[：:]",
+      "role": "body"
+    },
+    {
+      "match": "^[一二三四五六七八九十]+、",
+      "role": "h1"
+    },
+    {
+      "match": "^\\d+[.．、]",
+      "role": "h2"
+    },
+    {
+      "match": "^\\d{4}年\\d{1,2}月\\d{1,2}日$",
+      "role": "date"
+    },
+    {
+      "match": "(党支部|党总支|党委|委员会)(（盖章）)?$",
+      "role": "signature"
+    }
+  ],
+  "options": {
+    "clear_highlight": false,
+    "clear_underline": false,
+    "clear_color": false,
+    "apply_to_tables": true,
+    "clear_left_indent": true
+  }
+}

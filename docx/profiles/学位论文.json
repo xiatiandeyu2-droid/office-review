@@ -1,0 +1,203 @@
+{
+  "name": "学位论文",
+  "desc": "本科/硕士学位论文（GB/T 7713 常见版式）：正文宋体小四、1.5 倍行距、首行缩进 2 字符；章标题黑体三号居中；节标题黑体四号；图表题注五号居中",
+  "page": {
+    "width_twips": 11906,
+    "height_twips": 16838,
+    "margins_twips": {
+      "top": 1417,
+      "right": 1417,
+      "bottom": 1417,
+      "left": 1701
+    }
+  },
+  "roles": {
+    "title": {
+      "font": "黑体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 22,
+      "bold": false,
+      "align": "center",
+      "line": {
+        "rule": "auto",
+        "line": 360
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 24,
+      "first_line_chars": 0
+    },
+    "h1": {
+      "font": "黑体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "center",
+      "line": {
+        "rule": "auto",
+        "line": 360
+      },
+      "space_before_pt": 24,
+      "space_after_pt": 18,
+      "first_line_chars": 0
+    },
+    "h2": {
+      "font": "黑体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 14,
+      "bold": false,
+      "align": "left",
+      "line": {
+        "rule": "auto",
+        "line": 360
+      },
+      "space_before_pt": 12,
+      "space_after_pt": 6,
+      "first_line_chars": 0
+    },
+    "h3": {
+      "font": "黑体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 12,
+      "bold": false,
+      "align": "left",
+      "line": {
+        "rule": "auto",
+        "line": 300
+      },
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "first_line_chars": 0
+    },
+    "body": {
+      "font": "宋体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 12,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "auto",
+        "line": 360
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 2
+    },
+    "caption": {
+      "font": "宋体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 10.5,
+      "bold": false,
+      "align": "center",
+      "line": {
+        "rule": "auto",
+        "line": 240
+      },
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "first_line_chars": 0
+    },
+    "refs": {
+      "font": "宋体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 10.5,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "auto",
+        "line": 300
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 0
+    },
+    "label": {
+      "font": "宋体",
+      "size_pt": 12,
+      "align": "both",
+      "line": {
+        "rule": "auto",
+        "line": 360
+      },
+      "first_line_chars": 2,
+      "font_ascii": "Times New Roman"
+    },
+    "list": {
+      "font": "宋体",
+      "size_pt": 12,
+      "align": "both",
+      "line": {
+        "rule": "auto",
+        "line": 360
+      },
+      "first_line_chars": 2,
+      "font_ascii": "Times New Roman"
+    },
+    "signature": {
+      "font": "宋体",
+      "size_pt": 12,
+      "align": "right",
+      "line": {
+        "rule": "auto",
+        "line": 360
+      },
+      "first_line_chars": 0,
+      "font_ascii": "Times New Roman"
+    },
+    "date": {
+      "font": "宋体",
+      "size_pt": 12,
+      "align": "right",
+      "line": {
+        "rule": "auto",
+        "line": 360
+      },
+      "first_line_chars": 0,
+      "font_ascii": "Times New Roman"
+    }
+  },
+  "rules": [
+    {
+      "match": "^第\\s*[0-9一二三四五六七八九十]+\\s*章",
+      "role": "h1"
+    },
+    {
+      "match": "^\\d+\\.\\d+\\.\\d+",
+      "role": "h3"
+    },
+    {
+      "match": "^\\d+\\.\\d+",
+      "role": "h2"
+    },
+    {
+      "match": "^\\d+\\s*\\S",
+      "role": "h1"
+    },
+    {
+      "match": "^(绪\\s*论|引\\s*言|结\\s*论|总结与展望|研究展望)\\s*$",
+      "role": "h1"
+    },
+    {
+      "match": "^(本科|硕士|博士)?\\s*(毕业|学位)论文\\s*$",
+      "role": "h1"
+    },
+    {
+      "match": "^(摘\\s*要|Abstract|ABSTRACT|目\\s*录|参考文献|致\\s*谢|附\\s*录)",
+      "role": "h1"
+    },
+    {
+      "match": "^(图|表)\\s*\\d",
+      "role": "caption"
+    },
+    {
+      "match": "^\\[\\d+\\]",
+      "role": "refs"
+    }
+  ],
+  "options": {
+    "clear_highlight": false,
+    "clear_underline": false,
+    "clear_color": false,
+    "apply_to_tables": true,
+    "clear_left_indent": true
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "name": "入党材料（三件套版）",
+  "desc": "正文仿宋_GB2312三号、行距固定28磅、首行缩进2字；标题方正小标宋二号；落款右对齐；页边距沿用原件（不改）。",
+  "roles": {
+    "title": {
+      "font": "方正小标宋简体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 22,
+      "bold": false,
+      "align": "center",
+      "line": {
+        "rule": "exact",
+        "pt": 33
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 18,
+      "first_line_chars": 0
+    },
+    "h1": {
+      "font": "黑体",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 2
+    },
+    "h2": {
+      "font": "楷体_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": true,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 2
+    },
+    "body": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 2
+    },
+    "label": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 0
+    },
+    "list": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "both",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 2
+    },
+    "signature": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "right",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 28,
+      "space_after_pt": 0,
+      "first_line_chars": 0
+    },
+    "date": {
+      "font": "仿宋_GB2312",
+      "font_ascii": "Times New Roman",
+      "size_pt": 16,
+      "bold": false,
+      "align": "right",
+      "line": {
+        "rule": "exact",
+        "pt": 28
+      },
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "first_line_chars": 0
+    }
+  },
+  "rules": [
+    {
+      "match": "^时\\s*间[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^地\\s*点[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^主\\s*持\\s*人[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^记\\s*录\\s*人[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^参会人员[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^参加人[：:]",
+      "role": "label"
+    },
+    {
+      "match": "^议\\s*题[：:]",
+      "role": "body"
+    },
+    {
+      "match": "^会议内容[：:]",
+      "role": "body"
+    },
+    {
+      "match": "^[一二三四五六七八九十]+、",
+      "role": "h1"
+    },
+    {
+      "match": "^\\d+[.．、]",
+      "role": "h2"
+    },
+    {
+      "match": "^\\d{4}年\\d{1,2}月\\d{1,2}日$",
+      "role": "date"
+    },
+    {
+      "match": "(党支部|党总支|党委|委员会)(（盖章）)?$",
+      "role": "signature"
+    }
+  ],
+  "options": {
+    "clear_highlight": false,
+    "clear_underline": false,
+    "clear_color": false,
+    "apply_to_tables": true,
+    "clear_left_indent": true
+  }
+}

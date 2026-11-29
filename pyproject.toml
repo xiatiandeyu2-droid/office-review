@@ -1,0 +1,12 @@
+[project]
+name = "office-review"
+version = "0.2.0"
+description = "Word 与 Excel 文档的校验、格式修正与多版本合并"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "GPL-2.0-only" }
+dependencies = ["openpyxl>=3.1", "lxml>=4.9"]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
+    "Programming Language :: Python :: 3",
+]

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>文档检查 · docx-review</title>
+<style>
+:root{--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--bg:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:22px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+.drop{border:2px dashed #cbd5e1;border-radius:12px;background:#fff;padding:48px 20px;text-align:center;cursor:pointer;transition:.15s}
+.drop.hover{border-color:#2563eb;background:#eff6ff}
+.drop b{color:#2563eb}
+.opt{margin:16px 0;color:var(--muted);font-size:13px}
+.opt input{margin-right:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0}
+.summary{color:#374151;font-size:13px;background:#f1f5f9;border-radius:8px;padding:10px 12px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.tag{display:inline-block;min-width:52px;text-align:center;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+.pass{background:#dcfce7;color:var(--ok)} .warn{background:#fef3c7;color:var(--warn)}
+.fail{background:#fee2e2;color:var(--bad)} .info{background:#e5e7eb;color:#374151}
+.detail{color:#4b5563;font-size:13px}
+.hidden{display:none}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #cbd5e1;border-top-color:#2563eb;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style></head><body><div class="wrap">
+<h1>文档检查</h1>
+<div class="sub">本地运行，文件不出这台电脑 · 支持 .docx / .doc</div>
+<div class="drop" id="drop"><div>把 Word 文件拖到这里，或 <b>点击选择</b></div>
+<input type="file" id="file" accept=".docx,.doc" class="hidden"></div>
+<div class="opt"><label><input type="checkbox" id="loc" checked> 精确定位页码/行号（需要 Word，稍慢）</label></div>
+<div id="status" class="opt hidden"><span class="spin"></span>检查中…</div>
+<div id="out"></div>
+<script>
+var drop=document.getElementById("drop"), fileEl=document.getElementById("file"),
+    out=document.getElementById("out"), status=document.getElementById("status");
+var LABEL={pass:"通过",warn:"告警",fail:"不通过",info:"信息"};
+drop.onclick=function(){fileEl.click();};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add("hover");};
+drop.ondragleave=function(){drop.classList.remove("hover");};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove("hover");
+  if(e.dataTransfer.files.length) run(e.dataTransfer.files[0]);};
+fileEl.onchange=function(){if(fileEl.files.length) run(fileEl.files[0]);};
+function run(f){
+  out.innerHTML=""; status.classList.remove("hidden");
+  var fd=new FormData(); fd.append("file",f);
+  fd.append("locate", document.getElementById("loc").checked ? "1" : "0");
+  fetch("/check",{method:"POST",body:fd}).then(function(r){return r.json();})
+    .then(function(d){render(d); status.classList.add("hidden");})
+    .catch(function(e){out.innerHTML="<div class=\"card\">检查失败："+e+"</div>"; status.classList.add("hidden");});
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function render(d){
+  if(d.error){out.innerHTML="<div class=\"card\">"+esc(d.error)+"</div>"; return;}
+  var rows="";
+  for(var i=0;i<d.results.length;i++){
+    var r=d.results[i];
+    rows+="<tr><td><span class=\"tag "+r.status+"\">"+(LABEL[r.status]||r.status)+"</span></td>"+
+          "<td>"+esc(r.title)+"</td><td class=\"detail\">"+esc(r.detail)+"</td></tr>";
+  }
+  var bad=0, warn=0;
+  for(var j=0;j<d.results.length;j++){ if(d.results[j].status=== "fail") bad++; if(d.results[j].status==="warn") warn++; }
+  var conclusion = bad ? "<b style=\"color:#b91c1c\">不通过 "+bad+" 项</b>" : "无硬伤";
+  if(warn) conclusion += " · 告警 "+warn+" 项";
+  out.innerHTML="<div class=\"card\"><div class=\"summary\">"+esc(d.name)+"<br>"+esc(d.summary)+"</div>"+
+    "<div style=\"margin-bottom:10px\">结论："+conclusion+"</div>"+
+    "<table><thead><tr><th>结果</th><th>检查项</th><th>说明</th></tr></thead><tbody>"+rows+"</tbody></table></div>";
+}
+</script></div></body></html>
