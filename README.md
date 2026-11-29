@@ -2,6 +2,8 @@
 
 **Word 与 Excel 文档的校验 / 修正 / 多版本合并工具集。**
 
+> English docs: [README.en.md](README.en.md) · [PRIVACY.en.md](PRIVACY.en.md)
+
 一套代码，两个入口：
 
 | 模块 | 管什么 | 入口 |
@@ -84,6 +86,15 @@ pip install openpyxl lxml
 ```
 
 Word 的字体嵌入需要字体文件，见下文「字体」一节。
+
+## 二.5、上手示例
+
+`examples/⟧BT⟧ 里有两份虚构样例，clone 下来就能跑：
+
+`⟧BT⟧`bash
+python xlsx/check_xlsx.py examples/sample_spreadsheet.xlsx
+python docx/check_docx.py examples/sample_document.docx
+`⟧BT⟧`
 
 ## 三、Word 模块
 
