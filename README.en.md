@@ -1,33 +1,51 @@
 # office-review
 
-**Validation, format fixing and multi-version merging for Word and Excel files.**
+**Messy Word and Excel submissions? Check every cell, fix what is safely fixable, list what is not.**
 
-> 中文文档见 [README.md](README.md) — Chinese documentation is the primary one.
+> 中文文档：[README.md](README.md)
 
-One codebase, two entry points:
+---
 
-| Module | What it does | Entry |
+## Three ways to use it — pick one
+
+| Way | For | Install | Then |
+|---|---|---|---|
+| **① As a skill** | Claude Code, Cursor, DSH, any agent | drop the folder into `~/.agents/skills/office-review` | just ask "check this sheet", the agent reads SKILL.md |
+| **② As a DSH plugin** | DSH users | `dsh plugin --profile <name> add dsh-office-review` | three tools appear in chat; restart DSH to load |
+| **③ From the CLI** | scripts and terminals | `pip install -r requirements.txt` | `python office_review.py --help` |
+
+All three share the same Python engine. Installing one does not prevent the others.
+
+## What belongs to which way
+
+| Path | Belongs to | Purpose |
 |---|---|---|
-| `docx/⟧BT⟧ | Word: is the formatting consistent, are the correct fonts used, any placeholders or leftover marks, word/page counts, dates, punctuation | `check_docx.py⟧BT⟧ / `format_docx.py⟧BT⟧ |
-| `xlsx/⟧BT⟧ | Excel: cell-level validation, safe auto-fixes, per-person reports, three-way merge | `check_xlsx.py⟧BT⟧ |
+| `SKILL.md` | ① skill | instructions the agent reads |
+| `docx/` `xlsx/` | all three | **the engine** (Python) |
+| `office_review.py` | ③ CLI | command dispatcher |
+| `package.json` | ② plugin | declares `dsh.bundle` |
+| `cordis.patch.yml` | ② plugin | registers the plugin row |
+| `lib/index.js` | ② plugin | registers three tools calling the engine |
+| `examples/` | try it | two fictional sample files |
 
-Both share the same privacy rules, a privacy scanner and one test runner.
+> **The engine path is fixed**: `docx/` and `xlsx/` must not move into `lib/`,
+> or every relative path in the skill, the CLI and the docs breaks.
 
 ---
 
 ## Install
 
-`⟧BT⟧`bash
+```bash
 git clone https://github.com/xiatiandeyu2-droid/office-review.git
 cd office-review
 pip install -r requirements.txt    # openpyxl + lxml
-`⟧BT⟧`
+```
 
 Python 3.10+. No network access is needed at runtime.
 
 ## Quick start
 
-`⟧BT⟧`bash
+```bash
 python office_review.py --help
 
 # check a Word file
@@ -38,7 +56,7 @@ python office_review.py docx-format document.docx -p 公文常用 -o out.docx
 
 # check a spreadsheet, write a corrected copy and a per-person report
 python office_review.py xlsx-check sheet.xlsx --fix fixed.xlsx --people report.xlsx --quiet
-`⟧BT⟧`
+```
 
 You can also call the scripts directly: `python docx/check_docx.py`, `python xlsx/check_xlsx.py`.
 
@@ -46,11 +64,21 @@ You can also call the scripts directly: `python docx/check_docx.py`, `python xls
 
 `examples/` contains two fictional files so you can run the tools immediately:
 
-`⟧BT⟧`bash
+```bash
 python xlsx/check_xlsx.py examples/sample_spreadsheet.xlsx
 python docx/check_docx.py examples/sample_document.docx
-`⟧BT⟧`
+```
 
+## Install as a DSH plugin
+
+This repository doubles as a DeepSeek Harness plugin (`package.json` declares `dsh.bundle`).
+Once installed you can just ask the assistant to check a sheet or a document.
+
+```bash
+dsh plugin --profile <your-profile> add dsh-office-review
+```
+
+Three tools are registered: `office_xlsx_check`, `office_docx_check`, `office_docx_format`.
 ## What it checks — Excel
 
 | Area | Checks |
@@ -69,10 +97,10 @@ The rule is simple: **fix the writing, never invent content.**
 | Fixed | Not fixed |
 |---|---|
 | Full-width → half-width digits, stray spaces | A 10-digit phone number → **the missing digit is not guessed** |
-| `2006.09.10⟧BT⟧ / `2006年9月10日⟧BT⟧ → `2006-09-10⟧BT⟧ | `2006-09⟧BT⟧ (no day) → **left alone** |
-| `Henan Xinxiang⟧BT⟧ → `河南省/新乡市⟧BT⟧ | Province only → **city is not invented** |
-| `汉⟧BT⟧ → `汉族⟧BT⟧, `团员⟧BT⟧ → `共青团员⟧BT⟧ | A name containing letters → **not touched** |
-| `¥8,000⟧BT⟧ → `8000⟧BT⟧, `300个⟧BT⟧ → `300⟧BT⟧ | Missing house number → **not fabricated** |
+| `2006.09.10` / `2006年9月10日` → `2006-09-10` | `2006-09` (no day) → **left alone** |
+| `Henan Xinxiang` → `河南省/新乡市` | Province only → **city is not invented** |
+| `汉` → `汉族`, `团员` → `共青团员` | A name containing letters → **not touched** |
+| `¥8,000` → `8000`, `300个` → `300` | Missing house number → **not fabricated** |
 
 After fixing it re-checks the result, and repeats once more if anything is still fixable.
 
@@ -81,55 +109,55 @@ After fixing it re-checks the result, and repeats once more if anything is still
 Typical situation: you send a cleaned file to people, they edit an **older** copy and send it back,
 and your fixes get overwritten. This tool compares three versions:
 
-`⟧BT⟧`
+```
 their start (previous original)   your baseline (cleaned)   their new draft
-`⟧BT⟧`
+```
 
 A cell is taken from their draft only if it differs from their start; otherwise your value is kept.
 
-`⟧BT⟧`bash
+```bash
 python xlsx/check_xlsx.py new.xlsx \
   --merge-base my_cleaned.xlsx \
   --merge-orig what_i_sent_them.xlsx \
   --merge-out merged.xlsx
-`⟧BT⟧`
+```
 
 ## Reports are private by default
 
 | Output | Contains raw values? |
 |---|---|
 | Per-person list, issue details, notification text | **No** — name, field, problem, what to do |
-| `--detail-values⟧BT⟧ | Yes — file name must say "internal", for your own eyes only |
+| `--detail-values` | Yes — file name must say "internal", for your own eyes only |
 
 This matters when the list is forwarded to a group chat.
 
 ## The dictionary sheet is optional
 
-Nothing requires a `字典表⟧BT⟧ sheet. If your workbook happens to have one, enumeration checks are enabled;
+Nothing requires a `字典表` sheet. If your workbook happens to have one, enumeration checks are enabled;
 if not, the tool prints a note and skips those checks. Everything else still runs.
 
 ## Tests
 
-`⟧BT⟧`bash
+```bash
 python run_tests.py        # Word 7 + Excel 32 = 39, all should pass
-`⟧BT⟧`
+```
 
 ## Privacy
 
 This repository contains **no real personal data**. Every fixture is generated by
-`tests/make_*_fixtures.py⟧BT⟧ from fictional values (IDs from the `110101⟧BT⟧ test range, `13800138000⟧BT⟧ phones,
-`example.com⟧BT⟧ emails). Before committing, run:
+`tests/make_*_fixtures.py` from fictional values (IDs from the `110101` test range, `13800138000` phones,
+`example.com` emails). Before committing, run:
 
-`⟧BT⟧`bash
+```bash
 python scripts/scan_privacy.py    # must report 0 hits
-`⟧BT⟧`
+```
 
 See [PRIVACY.md](PRIVACY.md) for the full policy.
 
 ## Fonts
 
 Word font embedding needs font files, and system fonts cannot be redistributed (licensing).
-`docx/fonts_cache/⟧BT⟧ is excluded via `.gitignore⟧BT⟧; drop your own licensed fonts there when you need embedding.
+`docx/fonts_cache/` is excluded via `.gitignore`; drop your own licensed fonts there when you need embedding.
 
 ## License
 

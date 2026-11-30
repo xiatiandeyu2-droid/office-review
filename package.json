@@ -1,0 +1,39 @@
+{
+  "name": "dsh-office-review",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 插件：Word / Excel 填报校验与修正。逐单元格查错、只改写法不补内容的自动修正、多版本三方合并、脱敏清单；纯 Python 引擎，本地运行不联网。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "docx",
+    "xlsx",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "excel",
+    "word",
+    "docx",
+    "xlsx",
+    "validation",
+    "数据校验"
+  ],
+  "license": "GPL-2.0-only",
+  "engines": {
+    "dsh": ">=0.2.0 <0.3.0"
+  }
+}

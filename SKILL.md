@@ -7,6 +7,10 @@ description: Word 与 Excel 文档双格式校验与修正工具集：①Word—
 
 一套工具，两个模块：Word（docx/）与 Excel（xlsx/）。
 
+> 本仓库**同时是一个 DSH 插件**（`package.json` 声明了 `dsh.bundle`）。
+> 装成插件用：`dsh plugin --profile <name> add dsh-office-review`；
+> 当技能用：把目录放进 `~/.agents/skills/`。两种方式共用同一套 Python 引擎。
+
 > 包内**不含任何真实个人数据**，测试夹具全部由脚本生成的虚构数据。
 > 处理真实文件前请阅读 `PRIVACY.md`；提交前跑 `python scripts/scan_privacy.py`。
 

@@ -1,10 +1,39 @@
 # office-review
 
-**Word 与 Excel 文档的校验 / 修正 / 多版本合并工具集。**
+**收上来的 Word / Excel 一团乱？逐格查出哪里填错、哪里缺项，能安全改的直接改好。**
 
-> English docs: [README.en.md](README.en.md) · [PRIVACY.en.md](PRIVACY.en.md)
+> English: [README.en.md](README.en.md) · [PRIVACY.en.md](PRIVACY.en.md)
 
-一套代码，两个入口：
+---
+
+## 三种用法，挑一个就行
+
+| 用法 | 适合谁 | 怎么装 | 之后怎么使 |
+|---|---|---|---|
+| **① 当技能用** | Claude Code、Cursor、DSH 等任意 AI | 把整个目录放进 `~/.agents/skills/office-review` | 直接说「帮我查这张表」，AI 自己读 SKILL.md 干活 |
+| **② 当 DSH 插件用** | 只用 DSH 的人 | `dsh plugin --profile <你的profile> add dsh-office-review` | 对话里多出 3 个工具，装了重启生效 |
+| **③ 当命令行用** | 想自己跑、写脚本的人 | `pip install -r requirements.txt` | `python office_review.py --help` |
+
+三种方式共用同一套 Python 引擎，**选一种即可**，也可以同时装。
+
+## 仓库里什么属于哪种用法
+
+| 文件 / 目录 | 属于 | 作用 |
+|---|---|---|
+| `SKILL.md` | ① 技能 | 技能说明书，AI 靠它知道怎么用 |
+| `docx/` `xlsx/` | 全部三种 | **引擎本体**（Python），三种用法都调它 |
+| `office_review.py` | ③ 命令行 | 统一入口，把子命令转给上面两个引擎 |
+| `package.json` | ② 插件 | 声明 `dsh.bundle`，DSH 靠它识别为可安装插件 |
+| `cordis.patch.yml` | ② 插件 | 把插件注册进 DSH 的配置树 |
+| `lib/index.js` | ② 插件 | 注册 3 个工具，内部调用 `docx/` `xlsx/` 的脚本 |
+| `examples/` | 试跑 | 两份虚构样例，clone 下来就能验证 |
+| `tests/` `run_tests.py` | 开发 | 39 条单测 |
+| `scripts/scan_privacy.py` | 开发 | 提交前隐私扫描 |
+
+> **引擎位置是固定的**：`docx/` 与 `xlsx/` 不能挪进 `lib/`，
+> 否则技能、命令行、README 里的所有相对路径都会断。
+
+## 能力速览
 
 | 模块 | 管什么 | 入口 |
 |---|---|---|
@@ -13,19 +42,7 @@
 
 两者共用：脱敏输出约定、隐私扫描脚本、统一测试入口。
 
-## 〇、统一入口（推荐）
-
-```bash
-python office_review.py --help
-
-python office_review.py docx-check 文稿.docx
-python office_review.py docx-format 文稿.docx -p 公文常用 -o 输出.docx
-python office_review.py xlsx-check 表.xlsx --fix 修正版.xlsx --people 清单.xlsx
-```
-
-也可以直接调子目录里的脚本，效果一样。
-
-## 〇.1、测试状态
+## 测试状态
 
 | 套件 | 条数 | 状态 |
 |---|---|---|
@@ -33,10 +50,9 @@ python office_review.py xlsx-check 表.xlsx --fix 修正版.xlsx --people 清单
 | Excel（xlsx） | 32 | ✅ 通过 |
 | 合计 | **39** | ✅ |
 
-CI 见 `.github/workflows/ci.yml`：Ubuntu / Windows / macOS × Python 3.10–3.13 全矩阵，
-跑单测 + 隐私扫描。
+CI 见 `.github/workflows/ci.yml`：Ubuntu / Windows / macOS × Python 3.10–3.13 全矩阵，跑单测 + 隐私扫描。
 
-## 〇.2、实测压力（2026-11-29）
+## 实测压力（2026-11-29）
 
 | 轮次 | 内容 | 文档 | 表格 | 结果 |
 |---|---|---|---|---|
@@ -47,38 +63,59 @@ CI 见 `.github/workflows/ci.yml`：Ubuntu / Windows / macOS × Python 3.10–3.
 | 5 | 压力：含 1.3 MB / 3.9 MB 大文件 | 60 份 / 227.2s | 60 张 / 12.8s | ✅ |
 
 平均速度：Word 约 **3.8 秒/份**（含字体与版式分析），Excel 约 **0.2 秒/张**。
+
 ---
 
 ## 一、目录结构
 
 ```
 office-review/
-├── docx/                    Word 校验与排版
-│   ├── check_docx.py        校验：占位符/姓名/遗留标记/字体/版式/字数/日期/标点
-│   ├── format_docx.py       套模板改格式（不改文字）
-│   ├── gui_server.py        本地网页界面
-│   ├── profiles/            公文常用 / 学位论文 / 入党材料
-│   ├── rules.json           规则与严重级别
-│   ├── web/index.html       前端页面
-│   └── tests/               单测 7 条 + 夹具
-├── xlsx/                    Excel 校验与修正
-│   ├── check_xlsx.py        主程序：校验/修正/合并/对比/出清单
-│   ├── addr.py              地址规则
-│   ├── fixer.py             自动修正
-│   ├── cross_checks.py      跨字段/跨人校验
-│   ├── generic.py           通用模式（任意表格）
-│   ├── profiles/学生信息.json
-│   ├── rules.json
-│   └── tests/               单测 32 条 + 夹具
-├── scripts/scan_privacy.py  提交前隐私扫描
-├── office_review.py         统一入口（子命令分发）
-├── run_tests.py             一键跑两套测试
-├── CONTRIBUTING.md          贡献指南
-├── .github/workflows/ci.yml 持续集成
-├── README.md / PRIVACY.md / LICENSE
-└── pyproject.toml / requirements.txt / CHANGELOG.md
+│
+├─ ① 技能 + ③ 命令行 ────────────────────────
+│  SKILL.md                 技能说明书（AI 读这个）
+│  office_review.py         命令行统一入口
+│  docx/                    Word 引擎
+│  xlsx/                    Excel 引擎
+│
+├─ ② DSH 插件 ──────────────────────────────
+│  package.json             声明 dsh.bundle
+│  cordis.patch.yml         注册进 DSH 配置树
+│  lib/index.js             注册 3 个工具
+│
+├─ 试跑 / 开发 ──────────────────────────────
+│  examples/                两份虚构样例
+│  run_tests.py             一键跑 39 条测试
+│  scripts/scan_privacy.py  提交前隐私扫描
+│  .github/workflows/ci.yml 三平台 CI
+│
+└─ 文档 ────────────────────────────────────
+   README.md / README.en.md
+   PRIVACY.md / PRIVACY.en.md
+   CONTRIBUTING.md / CHANGELOG.md / LICENSE
 ```
 
+### 引擎内部（三种用法共用）
+
+```
+docx/
+├── check_docx.py      校验：占位符/姓名/遗留标记/字体/版式/字数/日期/标点
+├── format_docx.py     套模板改格式（不改文字）
+├── gui_server.py      本地网页界面
+├── profiles/          公文常用 / 学位论文 / 入党材料
+├── rules.json         规则与严重级别
+├── web/index.html     前端页面
+└── tests/             单测 7 条 + 夹具
+
+xlsx/
+├── check_xlsx.py      主程序：校验/修正/合并/对比/出清单
+├── addr.py            地址规则
+├── fixer.py           自动修正
+├── cross_checks.py    跨字段/跨人校验
+├── generic.py         通用模式（任意表格）
+├── profiles/学生信息.json
+├── rules.json
+└── tests/             单测 32 条 + 夹具
+```
 ## 二、安装
 
 ```bash
@@ -89,13 +126,37 @@ Word 的字体嵌入需要字体文件，见下文「字体」一节。
 
 ## 二.5、上手示例
 
-`examples/⟧BT⟧ 里有两份虚构样例，clone 下来就能跑：
+`examples/` 里有两份虚构样例，clone 下来就能跑：
 
-`⟧BT⟧`bash
+```bash
 python xlsx/check_xlsx.py examples/sample_spreadsheet.xlsx
 python docx/check_docx.py examples/sample_document.docx
-`⟧BT⟧`
+```
 
+## 二.6、作为 DSH 插件安装
+
+本仓库同时是一个 **DeepSeek Harness 插件**（`package.json` 声明了 `dsh.bundle`），
+装上之后可以直接在对话里让我查表、查文档，不用敲命令行。
+
+```bash
+dsh plugin --profile <你的 profile> add dsh-office-review
+```
+
+装完会多出三个工具：
+
+| 工具 | 作用 |
+|---|---|
+| `office_xlsx_check` | Excel 逐单元格校验 / 自动修正 / 三方合并 / 按人清单 |
+| `office_docx_check` | Word 校验（占位符、姓名、字体、版式、字数、日期、标点） |
+| `office_docx_format` | 按模板统一 Word 格式（只动格式，不改文字） |
+
+插件会自动找到 Python 解释器；找不到时可在配置里指定：
+
+```yaml
+- id: dsh-office-review
+  config:
+    pythonPath: C:\path\to\python.exe
+```
 ## 三、Word 模块
 
 ### 校验

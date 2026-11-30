@@ -32,3 +32,8 @@ tests/**/_fixed_*
 Thumbs.db
 .venv/
 venv/
+
+# Node / npm（插件层）
+node_modules/
+package-lock.json
+*.tgz
