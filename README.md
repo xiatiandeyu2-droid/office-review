@@ -96,6 +96,30 @@ python xlsx/check_xlsx.py examples/sample_spreadsheet.xlsx
 python docx/check_docx.py examples/sample_document.docx
 `⟧BT⟧`
 
+## 作为 DSH 插件安装
+
+本仓库同时是一个 **DeepSeek Harness 插件**（`package.json` 声明了 `dsh.bundle`），
+装上之后可以直接在对话里让我查表、查文档，不用敲命令行。
+
+```bash
+dsh plugin --profile <你的 profile> add dsh-office-review
+```
+
+装完会多出三个工具：
+
+| 工具 | 作用 |
+|---|---|
+| `office_xlsx_check` | Excel 逐单元格校验 / 自动修正 / 三方合并 / 按人清单 |
+| `office_docx_check` | Word 校验（占位符、姓名、字体、版式、字数、日期、标点） |
+| `office_docx_format` | 按模板统一 Word 格式（只动格式，不改文字） |
+
+插件会自动找到 Python 解释器；找不到时可在配置里指定：
+
+```yaml
+- id: dsh-office-review
+  config:
+    pythonPath: C:\path\to\python.exe
+```
 ## 三、Word 模块
 
 ### 校验

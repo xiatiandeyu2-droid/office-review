@@ -51,6 +51,16 @@ python xlsx/check_xlsx.py examples/sample_spreadsheet.xlsx
 python docx/check_docx.py examples/sample_document.docx
 `⟧BT⟧`
 
+## Install as a DSH plugin
+
+This repository doubles as a DeepSeek Harness plugin (`package.json` declares `dsh.bundle`).
+Once installed you can just ask the assistant to check a sheet or a document.
+
+```bash
+dsh plugin --profile <your-profile> add dsh-office-review
+```
+
+Three tools are registered: `office_xlsx_check`, `office_docx_check`, `office_docx_format`.
 ## What it checks — Excel
 
 | Area | Checks |

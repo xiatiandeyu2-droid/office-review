@@ -1,0 +1,11 @@
+# dsh-office-review：Word / Excel 校验与修正插件
+# 注册 3 个工具：office_xlsx_check / office_docx_check / office_docx_format
+# 可选配置：
+#   - id: dsh-office-review
+#     config:
+#       pythonPath: D:\DSH\.dsh\...\python.exe   # 不填则自动探测
+#       timeoutMs: 300000
+- insert:
+    - id: dsh-office-review
+      name: dsh-office-review
+      config: {}
