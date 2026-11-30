@@ -23,7 +23,7 @@ cd office-review
 pip install -r requirements.txt    # openpyxl + lxml
 `⟧BT⟧`
 
-Python 3.9+. No network access is needed at runtime.
+Python 3.10+. No network access is needed at runtime.
 
 ## Quick start
 

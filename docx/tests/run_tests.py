@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """回归测试：生成样例 → 跑检查 → 断言典型问题能被抓到。"""
+import io
 import os
 import sys
 
@@ -8,6 +9,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import check_docx as CD
 import make_fixtures
+
+def _force_utf8_stdio():
+    """Windows 上 stdout 默认是 cp1252/cp936，打印中文会崩，这里强制 UTF-8。"""
+    for name in ("stdout", "stderr"):
+        stream = getattr(sys, name, None)
+        if stream is None:
+            continue
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+            continue
+        except Exception:
+            pass
+        try:
+            setattr(sys, name, io.TextIOWrapper(
+                stream.buffer, encoding="utf-8", errors="replace", line_buffering=True))
+        except Exception:
+            pass
+
+
+_force_utf8_stdio()
+
 
 CASES = [
     ('ok_notice.docx', 'placeholders', 'pass'),

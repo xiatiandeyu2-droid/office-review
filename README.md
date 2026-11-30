@@ -33,7 +33,7 @@ python office_review.py xlsx-check 表.xlsx --fix 修正版.xlsx --people 清单
 | Excel（xlsx） | 32 | ✅ 通过 |
 | 合计 | **39** | ✅ |
 
-CI 见 `.github/workflows/ci.yml`：Ubuntu / Windows / macOS × Python 3.9–3.12 全矩阵，
+CI 见 `.github/workflows/ci.yml`：Ubuntu / Windows / macOS × Python 3.10–3.13 全矩阵，
 跑单测 + 隐私扫描。
 
 ## 〇.2、实测压力（2026-11-29）

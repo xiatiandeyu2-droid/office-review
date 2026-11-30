@@ -11,8 +11,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        # ubuntu-latest 目前是 24.04，setup-python 在该镜像上取不到较早的小版本，
+        # 固定 22.04 更稳；Windows 用 latest 即可。
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    env:
+      # 让 Python 全程用 UTF-8（Windows 默认 cp1252，打印中文会崩）
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
 
     steps:
       - uses: actions/checkout@v4

@@ -37,6 +37,6 @@ python scripts/scan_privacy.py # 隐私扫描，命中数必须为 0
 
 ## 代码风格
 
-- Python ≥ 3.9，只用标准库 + `openpyxl` + `lxml`；
+- Python ≥ 3.10，只用标准库 + `openpyxl` + `lxml`；
 - 中文注释可以，变量名英文；
 - 新增文件记得加到 README 的目录结构里。
